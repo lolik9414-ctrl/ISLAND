@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лог обновлений — Проклятый остров</title>
+<style>
+  :root{
+    --bg:#0b0f14;
+    --bg2:#111823;
+    --accent:#5ee0a0;
+    --accent2:#3aa0ff;
+    --text:#e8eef5;
+    --muted:#93a3b5;
+    --card:#141d29;
+    --line:#22303f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Segoe UI",Roboto,system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+
+  /* ---------- NAVIGATION ---------- */
+  .top-nav {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+  }
+  .top-nav a {
+    display: inline-block;
+    padding: 10px 20px;
+    background: rgba(20,29,41,0.7);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.9rem;
+    backdrop-filter: blur(8px);
+    transition: 0.3s;
+  }
+  .top-nav a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(20,29,41,0.9);
+  }
+
+  /* ---------- CHANGELOG ---------- */
+  .changelog-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 120px 20px 80px;
+  }
+  .page-title {
+    text-align: center;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .page-sub {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+  }
+
+  .update-item {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 30px;
+    position: relative;
+    transition: .3s;
+  }
+  .update-item:hover {
+    border-color: rgba(94,224,160,.3);
+    box-shadow: 0 8px 30px rgba(0,0,0,.3);
+  }
+  
+  .update-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+  }
+  .update-version {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .update-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--accent2);
+  }
+  .update-date {
+    font-size: 0.9rem;
+    color: var(--muted);
+    background: rgba(20,29,41,0.8);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+
+  .update-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .update-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .update-list li::before {
+    content: "▹";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: bold;
+  }
+
+  .btn-back {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    background: rgba(20,29,41,0.5);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-weight: 600;
+    transition: .3s;
+  }
+  .btn-back:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  footer{
+    text-align:center;
+    padding:36px 20px;
+    color:var(--muted);
+    font-size:.85rem;
+    border-top:1px solid var(--line);
+    margin-top: 40px;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<div class="top-nav">
+  <a href="index.html">← На главную</a>
+</div>
+
+<div class="changelog-container">
+  <h1 class="page-title">Лог обновлений</h1>
+  <p class="page-sub">Следите за развитием Проклятого острова</p>
+
+  <!-- НОВОЕ ОБНОВЛЕНИЕ (добавлять сверху) -->
+  <div class="update-item">
+    <div class="update-header">
+      <div>
+        <span class="update-version">2.7</span>
+        <span class="update-name">Обновление Гачи</span>
+      </div>
+      <span class="update-date">Сегодня</span>
+    </div>
+    <ul class="update-list">
+      <li>Добавлена гача-система. Теперь вы можете приобрести её у торговца за 5 изумрудов.</li>
+      <li>Добавлено 5 классов, и у каждого свои уникальные баффы.</li>
+      <li>Исправлены некоторые баги.</li>
+    </ul>
+  </div>
+
+  <!-- Шаблон для нового обновления (скопируйте, чтобы добавить новое) -->
+  <!--
+  <div class="update-item">
+    <div class="update-header">
+      <div>
+        <span class="update-version">2.8</span>
+        <span class="update-name">Название обновления</span>
+      </div>
+      <span class="update-date">Дата</span>
+    </div>
+    <ul class="update-list">
+      <li>Что добавлено...</li>
+      <li>Что исправлено...</li>
+    </ul>
+  </div>
+  -->
+
+  <a href="index.html" class="btn-back">← Вернуться на главную</a>
+</div>
+
+<footer>
+  © Проклятый остров. Карта для Minecraft.
+</footer>
+
+</body>
+</html>
