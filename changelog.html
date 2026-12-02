@@ -216,4 +216,20 @@
 </footer>
 
 </body>
+  <script>
+  // Автоматическая дата
+  const today = new Date();
+  const options = { day: 'numeric', month: 'long', year: 'numeric' };
+  let formattedDate = today.toLocaleDateString('ru-RU', options);
+  
+  // Делаем первую букву заглавной (например, "3 Декабря 2026")
+  formattedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
+
+  // Ищем все элементы с классом "update-date" и вставляем туда дату
+  document.querySelectorAll('.update-date').forEach(el => {
+    if (el.textContent.trim() === 'Сегодня') {
+      el.textContent = formattedDate;
+    }
+  });
+</script>
 </html>
