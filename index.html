@@ -357,6 +357,13 @@
   .spec span{font-size:.95rem;color:var(--muted)}
   .spec span b{color:var(--text)}
 
+  /* ---------- COMMENTS (GISCUS) ---------- */
+  .comments-section {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+  }
+
   /* ---------- CTA ---------- */
   .cta{
     text-align:center;
@@ -519,6 +526,29 @@
   </div>
 </section>
 
+<!-- COMMENTS -->
+<section id="comments" class="comments-section">
+  <h2 class="section-title reveal" style="margin-bottom: 30px;">Отзывы и обсуждение</h2>
+  <p class="section-sub reveal" style="margin-bottom: 40px;">Оставьте свой отзыв о карте или задайте вопрос. Для этого понадобится аккаунт GitHub.</p>
+  
+  <div class="giscus"></div>
+  <script src="https://giscus.app/client.js"
+          data-repo="lolik9414-ctrl/ISLAND"
+          data-repo-id="R_kgDOV48H6A"
+          data-category="General"
+          data-category-id="DIC_kwDOV48H6M4DLzZM"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="gruvbox"
+          data-lang="ru"
+          crossorigin="anonymous"
+          async>
+  </script>
+</section>
+
 <!-- CTA -->
 <section class="cta">
   <h2 class="reveal">Готовы узнать, почему упал «Белый аист»?</h2>
@@ -571,19 +601,4 @@
   });
 </script>
 </body>
-  <script src="https://giscus.app/client.js"
-        data-repo="lolik9414-ctrl/ISLAND"
-        data-repo-id="R_kgDOV48H6A"
-        data-category="[ВВЕДИТЕ CATEGORY NAME]"
-        data-category-id="[ВВЕДИТЕ CATEGORY ID]"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="ru"
-        crossorigin="anonymous"
-        async>
-</script>
 </html>
