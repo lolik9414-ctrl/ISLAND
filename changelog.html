@@ -175,14 +175,30 @@
   <h1 class="page-title">Лог обновлений</h1>
   <p class="page-sub">Следите за развитием Проклятого острова</p>
 
-  <!-- НОВОЕ ОБНОВЛЕНИЕ (добавлять сверху) -->
+  <!-- ОБНОВЛЕНИЕ 2.8 -->
+  <div class="update-item">
+    <div class="update-header">
+      <div>
+        <span class="update-version">2.8</span>
+        <span class="update-name">Дополнения.. и еще раз.. дополнения..</span>
+      </div>
+      <span class="update-date">4 декабря 2026</span>
+    </div>
+    <ul class="update-list">
+      <li>Добавлено немного украшений на основной остров (разбитый корабль, сгнивший причал).</li>
+      <li>Добавлена фоновая музыка на смертельный остров.</li>
+      <li>Исправлены баги и недочеты.</li>
+    </ul>
+  </div>
+
+  <!-- ОБНОВЛЕНИЕ 2.7 -->
   <div class="update-item">
     <div class="update-header">
       <div>
         <span class="update-version">2.7</span>
         <span class="update-name">Обновление Гачи</span>
       </div>
-      <span class="update-date">Сегодня</span>
+      <span class="update-date">3 декабря 2026</span>
     </div>
     <ul class="update-list">
       <li>Добавлена гача-система. Теперь вы можете приобрести её у торговца за 5 изумрудов.</li>
@@ -190,23 +206,6 @@
       <li>Исправлены некоторые баги.</li>
     </ul>
   </div>
-
-  <!-- Шаблон для нового обновления (скопируйте, чтобы добавить новое) -->
-  <!--
-  <div class="update-item">
-    <div class="update-header">
-      <div>
-        <span class="update-version">2.8</span>
-        <span class="update-name">Название обновления</span>
-      </div>
-      <span class="update-date">Дата</span>
-    </div>
-    <ul class="update-list">
-      <li>Что добавлено...</li>
-      <li>Что исправлено...</li>
-    </ul>
-  </div>
-  -->
 
   <a href="index.html" class="btn-back">← Вернуться на главную</a>
 </div>
@@ -216,20 +215,4 @@
 </footer>
 
 </body>
-  <script>
-  // Автоматическая дата
-  const today = new Date();
-  const options = { day: 'numeric', month: 'long', year: 'numeric' };
-  let formattedDate = today.toLocaleDateString('ru-RU', options);
-  
-  // Делаем первую букву заглавной (например, "3 Декабря 2026")
-  formattedDate = formattedDate.charAt(0).toUpperCase() + formattedDate.slice(1);
-
-  // Ищем все элементы с классом "update-date" и вставляем туда дату
-  document.querySelectorAll('.update-date').forEach(el => {
-    if (el.textContent.trim() === 'Сегодня') {
-      el.textContent = formattedDate;
-    }
-  });
-</script>
 </html>
